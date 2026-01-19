@@ -1,0 +1,112 @@
+﻿<UserControl x:Class="MatCount.Views.OrdersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Заказы" Style="{StaticResource PageHeaderTextStyle}"/>
+                <TextBlock Text="Управление заказами и отслеживание статусов" Style="{StaticResource PageSubHeaderTextStyle}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                <Button Command="{Binding LoadDataCommand}" Style="{StaticResource AppOutlineButtonStyle}" Margin="0,0,8,0" ToolTip="Обновить">
+                    <materialDesign:PackIcon Kind="Refresh"/>
+                </Button>
+                <Button Command="{Binding OpenPositionsCommand}" Content="Состав заказа" Style="{StaticResource AppOutlineButtonStyle}" Margin="0,0,8,0"/>
+                <Button Command="{Binding CancelOrderCommand}" Content="Отменить" Style="{StaticResource AppDangerButtonStyle}" Margin="0,0,8,0"/>
+                <Button Command="{Binding CompleteOrderCommand}" Content="Выполнить" Style="{StaticResource AppOutlineButtonStyle}" Foreground="{StaticResource SuccessColorBrush}" BorderBrush="{StaticResource SuccessColorBrush}" Margin="0,0,16,0"/>
+                <Button Command="{Binding AddOrderCommand}" Content="Новый заказ" Style="{StaticResource AppPrimaryButtonStyle}">
+                    <Button.ContentTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Plus" Margin="0,0,8,0"/>
+                                <TextBlock Text="Новый заказ"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </Button.ContentTemplate>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <materialDesign:Card Grid.Row="1" Style="{StaticResource CardStyle}" Padding="20">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Фильтрация:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,16,0" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <DatePicker SelectedDate="{Binding SelectedDateFilter}" materialDesign:HintAssist.Hint="Дата" Width="140" Margin="0,0,16,0" Style="{StaticResource AppDatePickerStyle}"/>
+                <ComboBox ItemsSource="{Binding MarketPlaces}" SelectedItem="{Binding SelectedMarketPlaceFilter}" DisplayMemberPath="Name" materialDesign:HintAssist.Hint="Маркетплейс" Width="180" Margin="0,0,16,0" Style="{StaticResource AppComboBoxStyle}"/>
+                <ComboBox SelectedIndex="{Binding SelectedStatusIndex}" materialDesign:HintAssist.Hint="Статус" Width="160" Margin="0,0,16,0" Style="{StaticResource AppComboBoxStyle}">
+                    <ComboBoxItem Content="Все статусы"/>
+                    <ComboBoxItem Content="Активные"/>
+                    <ComboBoxItem Content="Выполненные"/>
+                    <ComboBoxItem Content="Отмененные"/>
+                </ComboBox>
+                <Button Command="{Binding ResetFiltersCommand}" Style="{StaticResource AppIconButtonStyle}" ToolTip="Сбросить фильтры">
+                    <materialDesign:PackIcon Kind="FilterOff" Foreground="{StaticResource DangerColorBrush}" Width="24" Height="24"/>
+                </Button>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <materialDesign:Card Grid.Row="2" Style="{StaticResource CardStyle}">
+            <DataGrid Style="{StaticResource AppMetricDataGrid}" ItemsSource="{Binding Orders}" SelectedItem="{Binding SelectedOrder}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Код заказа" Binding="{Binding Code}" Width="120" FontWeight="Bold"/>
+                    <DataGridTextColumn Header="Дата оформления" Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="180"/>
+                    <DataGridTextColumn Header="Торговая площадка" Binding="{Binding MarketPlaceName}" Width="*"/>
+
+                    <DataGridTemplateColumn Header="Текущий статус" Width="180">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="8" Padding="12,6" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="#FFF7ED"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Execution}" Value="True">
+                                                    <Setter Property="Background" Value="#F0FDF4"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsCancelled}" Value="True">
+                                                    <Setter Property="Background" Value="#F1F5F9"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock FontSize="12" FontWeight="Bold">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="АКТИВЕН"/>
+                                                <Setter Property="Foreground" Value="{StaticResource WarningColorBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Execution}" Value="True">
+                                                        <Setter Property="Text" Value="ВЫПОЛНЕН"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource SuccessColorBrush}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsCancelled}" Value="True">
+                                                        <Setter Property="Text" Value="ОТМЕНЕН"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>

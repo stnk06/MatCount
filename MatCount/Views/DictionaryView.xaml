@@ -1,0 +1,146 @@
+﻿<UserControl x:Class="MatCount.Views.DictionaryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Справочники" Style="{StaticResource PageHeaderTextStyle}"/>
+            <TextBlock Text="Управление базовыми классификаторами" Style="{StaticResource PageSubHeaderTextStyle}"/>
+        </StackPanel>
+
+        <materialDesign:Card Grid.Row="1" Style="{StaticResource CardStyle}">
+            <TabControl Style="{StaticResource AppTabControlStyle}">
+                <TabItem Header="ЕДИНИЦЫ ИЗМЕРЕНИЯ" Style="{StaticResource AppTabItemStyle}">
+                    <Grid Margin="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="350"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Добавлено AutoGenerateColumns="False" -->
+                        <DataGrid Grid.Column="0" Style="{StaticResource AppMetricDataGrid}" ItemsSource="{Binding Units}" SelectedItem="{Binding SelectedUnit}" Margin="0,0,24,0" AutoGenerateColumns="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Column="1" Background="#FAFAFA" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="20" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="Единица измерения" Style="{StaticResource SectionHeaderTextStyle}" Margin="0,0,0,16"/>
+                                <TextBox Text="{Binding UnitName, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Полное название" Style="{StaticResource AppTextBoxStyle}" Margin="0,0,0,12"/>
+                                <TextBox Text="{Binding UnitShortName, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Сокращение (кг, м...)" Style="{StaticResource AppTextBoxStyle}" Margin="0,0,0,24"/>
+
+                                <UniformGrid Columns="2" Margin="-6,0">
+                                    <Button Command="{Binding AddUnitCommand}" Content="Добавить" Style="{StaticResource AppPrimaryButtonStyle}" Margin="6,0"/>
+                                    <Button Command="{Binding DeleteUnitCommand}" Content="Удалить" Style="{StaticResource AppDangerButtonStyle}" Margin="6,0"/>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="КАТЕГОРИИ ПРОДУКЦИИ" Style="{StaticResource AppTabItemStyle}">
+                    <Grid Margin="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="350"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Добавлено AutoGenerateColumns="False" -->
+                        <DataGrid Grid.Column="0" Style="{StaticResource AppMetricDataGrid}" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" Margin="0,0,24,0" AutoGenerateColumns="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Название категории" Binding="{Binding Name}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Column="1" Background="#FAFAFA" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="20" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="Категория" Style="{StaticResource SectionHeaderTextStyle}" Margin="0,0,0,16"/>
+                                <TextBox Text="{Binding CategoryName, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Название" Style="{StaticResource AppTextBoxStyle}" Margin="0,0,0,24"/>
+
+                                <UniformGrid Columns="2" Margin="-6,0">
+                                    <Button Command="{Binding AddCategoryCommand}" Content="Добавить" Style="{StaticResource AppPrimaryButtonStyle}" Margin="6,0"/>
+                                    <Button Command="{Binding DeleteCategoryCommand}" Content="Удалить" Style="{StaticResource AppDangerButtonStyle}" Margin="6,0"/>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="ЦВЕТА" Style="{StaticResource AppTabItemStyle}">
+                    <Grid Margin="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="350"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Добавлено AutoGenerateColumns="False" -->
+                        <DataGrid Grid.Column="0" Style="{StaticResource AppMetricDataGrid}" ItemsSource="{Binding Colors}" SelectedItem="{Binding SelectedColor}" Margin="0,0,24,0" AutoGenerateColumns="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Название цвета" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTemplateColumn Header="Образец" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="{Binding HexCode}" BorderBrush="#E2E8F0" BorderThickness="1" HorizontalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Column="1" Background="#FAFAFA" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="20" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="Цвет" Style="{StaticResource SectionHeaderTextStyle}" Margin="0,0,0,16"/>
+                                <TextBox Text="{Binding ColorName, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Название" Style="{StaticResource AppTextBoxStyle}" Margin="0,0,0,12"/>
+
+                                <UniformGrid Columns="2" Margin="-6,0">
+                                    <Button Command="{Binding AddColorCommand}" Content="Добавить" Style="{StaticResource AppPrimaryButtonStyle}" Margin="6,0"/>
+                                    <Button Command="{Binding DeleteColorCommand}" Content="Удалить" Style="{StaticResource AppDangerButtonStyle}" Margin="6,0"/>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- Новая вкладка: МАРКЕТПЛЕЙСЫ -->
+                <TabItem Header="МАРКЕТПЛЕЙСЫ" Style="{StaticResource AppTabItemStyle}">
+                    <Grid Margin="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="350"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Таблица Маркетплейсов -->
+                        <DataGrid Grid.Column="0" Style="{StaticResource AppMetricDataGrid}" ItemsSource="{Binding MarketPlaces}" SelectedItem="{Binding SelectedMarketPlace}" Margin="0,0,24,0" AutoGenerateColumns="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Торговая площадка" Binding="{Binding Name}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- Форма добавления Маркетплейса -->
+                        <Border Grid.Column="1" Background="#FAFAFA" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="20" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="Маркетплейс" Style="{StaticResource SectionHeaderTextStyle}" Margin="0,0,0,16"/>
+                                <TextBox Text="{Binding MarketPlaceName, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Название площадки" Style="{StaticResource AppTextBoxStyle}" Margin="0,0,0,24"/>
+
+                                <UniformGrid Columns="2" Margin="-6,0">
+                                    <Button Command="{Binding AddMarketPlaceCommand}" Content="Добавить" Style="{StaticResource AppPrimaryButtonStyle}" Margin="6,0"/>
+                                    <Button Command="{Binding DeleteMarketPlaceCommand}" Content="Удалить" Style="{StaticResource AppDangerButtonStyle}" Margin="6,0"/>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>

@@ -1,0 +1,89 @@
+﻿<UserControl x:Class="MatCount.Views.ProductsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:helpers="clr-namespace:MatCount.Helpers"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Продукция" Style="{StaticResource PageHeaderTextStyle}"/>
+                <TextBlock Text="Каталог изделий и технические карты" Style="{StaticResource PageSubHeaderTextStyle}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                <Button Command="{Binding LoadDataCommand}" Style="{StaticResource AppOutlineButtonStyle}" Margin="0,0,8,0" ToolTip="Обновить">
+                    <materialDesign:PackIcon Kind="Refresh"/>
+                </Button>
+                <Button Command="{Binding OpenIngredientsCommand}" Content="Тех. карта" Style="{StaticResource AppOutlineButtonStyle}" Margin="0,0,8,0"/>
+                <Button Command="{Binding EditCommand}" Content="Изменить" Style="{StaticResource AppOutlineButtonStyle}" Margin="0,0,8,0"/>
+                <Button Command="{Binding AddProductCommand}" Content="Добавить изделие" Style="{StaticResource AppPrimaryButtonStyle}"/>
+            </StackPanel>
+        </Grid>
+
+        <materialDesign:Card Grid.Row="1" Style="{StaticResource CardStyle}" Padding="20">
+            <StackPanel Orientation="Horizontal">
+                <materialDesign:PackIcon Kind="Magnify" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,12,0"/>
+                <TextBox Width="240" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Поиск по артикулу или названию..." Style="{StaticResource AppTextBoxStyle}" Margin="0,0,24,0"/>
+
+                <Separator Style="{StaticResource MaterialDesignDarkSeparator}" Margin="0,0,24,0"/>
+
+                <TextBlock Text="Фильтр:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,16,0" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <ComboBox ItemsSource="{Binding FilterCategories}" SelectedItem="{Binding SelectedCategoryFilter}" DisplayMemberPath="Name" materialDesign:HintAssist.Hint="Категория" Width="180" Margin="0,0,16,0" Style="{StaticResource AppComboBoxStyle}"/>
+                <ComboBox ItemsSource="{Binding FilterColors}" SelectedItem="{Binding SelectedColorFilter}" DisplayMemberPath="Name" materialDesign:HintAssist.Hint="Цвет" Width="140" Margin="0,0,16,0" Style="{StaticResource AppComboBoxStyle}"/>
+
+                <Button Command="{Binding ResetFiltersCommand}" Style="{StaticResource AppIconButtonStyle}">
+                    <materialDesign:PackIcon Kind="FilterOff" Foreground="{StaticResource DangerColorBrush}"/>
+                </Button>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <materialDesign:Card Grid.Row="2" Style="{StaticResource CardStyle}">
+            <DataGrid Style="{StaticResource AppMetricDataGrid}" ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80"/>
+
+                    <DataGridTemplateColumn Header="Артикул" Width="140">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock FontWeight="Black" helpers:TextBlockHighlighter.Text="{Binding Article}" helpers:TextBlockHighlighter.Selection="{Binding DataContext.SearchText, RelativeSource={RelativeSource AncestorType=UserControl}}" helpers:TextBlockHighlighter.HighlightBrush="#FEF08A"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Наименование изделия" Width="2*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock FontWeight="SemiBold" helpers:TextBlockHighlighter.Text="{Binding Name}" helpers:TextBlockHighlighter.Selection="{Binding DataContext.SearchText, RelativeSource={RelativeSource AncestorType=UserControl}}" helpers:TextBlockHighlighter.HighlightBrush="#FEF08A"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="180"/>
+
+                    <DataGridTemplateColumn Header="Цвет" Width="140">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Background="#F1F5F9" CornerRadius="6" Padding="8,4" HorizontalAlignment="Left">
+                                    <TextBlock Text="{Binding ColorName}" FontWeight="Medium" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>

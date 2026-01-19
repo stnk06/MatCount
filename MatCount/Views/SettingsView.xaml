@@ -1,0 +1,58 @@
+﻿<UserControl x:Class="MatCount.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Настройки" Style="{StaticResource PageHeaderTextStyle}"/>
+            <TextBlock Text="Параметры приложения" Style="{StaticResource PageSubHeaderTextStyle}"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <materialDesign:Card Grid.Column="0" Style="{StaticResource CardStyle}" Padding="24" VerticalAlignment="Top" Margin="0,0,24,0">
+                <StackPanel>
+                    <TextBlock Text="Общие параметры" Style="{StaticResource SectionHeaderTextStyle}" Margin="0,0,0,24"/>
+
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <materialDesign:PackIcon Kind="DatabaseOutline" Width="24" Height="24" VerticalAlignment="Center" Margin="0,0,16,0" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <!-- Убрал IsReadOnly="True" и Mode=OneWay, чтобы вернуть стандартное поведение, если оно предполагалось -->
+                        <!-- Если путь должен быть редактируемым или просто отображаться как есть -->
+                        <TextBox Grid.Column="1" 
+                                 Text="{Binding DatabasePath}" 
+                                 materialDesign:HintAssist.Hint="Путь к базе данных" 
+                                 Style="{StaticResource AppTextBoxStyle}"/>
+                    </Grid>
+
+                    <Button Command="{Binding SaveSettingsCommand}" Content="Сохранить настройки" Style="{StaticResource AppPrimaryButtonStyle}" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card Grid.Column="1" Style="{StaticResource CardStyle}" Padding="24" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="О программе" Style="{StaticResource SectionHeaderTextStyle}" Margin="0,0,0,16"/>
+                    <TextBlock Text="MatCount v1.0" FontWeight="Bold" FontSize="16"/>
+                    <TextBlock Text="Система учета материалов и производства." Margin="0,8,0,0" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="© 2025 Все права защищены." Margin="0,4,0,0" Foreground="{StaticResource TextSecondaryBrush}"/>
+                </StackPanel>
+            </materialDesign:Card>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,188 @@
+﻿<UserControl x:Class="MatCount.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1100">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Дашборд" Style="{StaticResource PageHeaderTextStyle}"/>
+            <TextBlock Text="Обзор ключевых показателей производства" Style="{StaticResource PageSubHeaderTextStyle}"/>
+        </StackPanel>
+
+        <materialDesign:Card Grid.Row="1" Style="{StaticResource CardStyle}">
+            <UniformGrid Columns="4" Margin="10">
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="24,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <materialDesign:PackIcon Kind="ProgressClock" Foreground="{StaticResource WarningColorBrush}" Width="20" Height="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="В работе" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding ActiveOrdersCount}" FontSize="36" FontWeight="Black" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="активных заказов" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="24,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <materialDesign:PackIcon Kind="FormatListBulleted" Foreground="{StaticResource AccentColorBrush}" Width="20" Height="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="Продукция" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding ProductsCount}" FontSize="36" FontWeight="Black" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="товарных позиций" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="24,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <materialDesign:PackIcon Kind="Warehouse" Foreground="{StaticResource SuccessColorBrush}" Width="20" Height="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="Склад" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding MaterialsCount}" FontSize="36" FontWeight="Black" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="видов материалов" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Padding="24,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <materialDesign:PackIcon Kind="AlertOctagramOutline" Foreground="{StaticResource DangerColorBrush}" Width="20" Height="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="Критический остаток" FontSize="14" Foreground="{StaticResource DangerColorBrush}" FontWeight="Bold"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding LowStockCount}" FontSize="36" FontWeight="Black" Foreground="{StaticResource DangerColorBrush}"/>
+                        <TextBlock Text="требуют закупки" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+        </materialDesign:Card>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <materialDesign:Card Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,24,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="24,16">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ClockFast" Foreground="{StaticResource AccentColorBrush}" Width="20" Height="20" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="Последние операции" Style="{StaticResource SectionHeaderTextStyle}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1" Style="{StaticResource AppMetricDataGrid}" ItemsSource="{Binding RecentOrders}" BorderThickness="0" MaxHeight="450">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№ Заказа" Binding="{Binding Code}" Width="100"/>
+                            <DataGridTextColumn Header="Дата создания" Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="140"/>
+                            <DataGridTextColumn Header="Торговая площадка" Binding="{Binding MarketPlaceName}" Width="*"/>
+                            <DataGridTemplateColumn Header="Статус" Width="140">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="12" Padding="12,4" HorizontalAlignment="Left">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="#FFF7ED"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Execution}" Value="True">
+                                                            <Setter Property="Background" Value="#F0FDF4"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock FontSize="12" FontWeight="Bold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Text" Value="В РАБОТЕ"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource WarningColorBrush}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Execution}" Value="True">
+                                                                <Setter Property="Text" Value="ВЫПОЛНЕН"/>
+                                                                <Setter Property="Foreground" Value="{StaticResource SuccessColorBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </materialDesign:Card>
+
+            <StackPanel Grid.Column="1">
+                <materialDesign:Card Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="#FEF2F2" BorderBrush="#FEE2E2" BorderThickness="0,0,0,1" Padding="24,16" CornerRadius="12,12,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="BellAlertOutline" Foreground="{StaticResource DangerColorBrush}" Width="20" Height="20" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Text="Дефицит материалов" Style="{StaticResource SectionHeaderTextStyle}" Foreground="{StaticResource DangerColorBrush}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <ItemsControl Grid.Row="1" ItemsSource="{Binding LowStockMaterials}" Margin="16">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{StaticResource AppBackgroundBrush}" CornerRadius="8" Padding="16,12" Margin="0,0,0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                                <TextBlock Text="Остаток на складе" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding Quantity}" FontSize="16" FontWeight="Black" Foreground="{StaticResource DangerColorBrush}" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </materialDesign:Card>
+
+                <materialDesign:Card Style="{StaticResource CardStyle}" Padding="24">
+                    <StackPanel>
+                        <TextBlock Text="Быстрые действия" Style="{StaticResource SectionHeaderTextStyle}" Margin="0,0,0,16"/>
+                        <Button Style="{StaticResource AppOutlineButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Plus" Margin="0,0,8,0"/>
+                                <TextBlock Text="Создать заказ"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource AppOutlineButtonStyle}" HorizontalAlignment="Stretch">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Calculator" Margin="0,0,8,0"/>
+                                <TextBlock Text="Расчет потребности"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </materialDesign:Card>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,50 @@
+﻿<Window x:Class="MatCount.Views.Windows.AddOrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Новый заказ" Height="400" Width="450"
+        WindowStartupLocation="CenterScreen"
+        Background="White"
+        TextElement.Foreground="{StaticResource MaterialDesignBody}"
+        FontFamily="{materialDesign:MaterialDesignFont}"
+        Name="AddOrdWindow">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,30">
+            <TextBlock Text="Новый заказ" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+            <Separator Background="{StaticResource MainGradientBrush}" Height="3" HorizontalAlignment="Left" Width="50" Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1">
+            <DatePicker SelectedDate="{Binding Date}"
+                        materialDesign:HintAssist.Hint="Дата оформления"
+                        Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                        Margin="0,0,0,25"/>
+
+            <ComboBox ItemsSource="{Binding MarketPlaces}"
+                      SelectedItem="{Binding SelectedMarketPlace}"
+                      DisplayMemberPath="Name"
+                      materialDesign:HintAssist.Hint="Выберите маркетплейс"
+                      Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                      Margin="0,0,0,25"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Отмена" IsCancel="True" Style="{StaticResource MaterialDesignFlatButton}" Margin="0,0,10,0"/>
+            <Button Command="{Binding SaveCommand}" 
+                    CommandParameter="{Binding ElementName=AddOrdWindow}"
+                    Content="Создать" 
+                    Style="{StaticResource BtnPrimary}"
+                    Width="120"/>
+        </StackPanel>
+    </Grid>
+</Window>
